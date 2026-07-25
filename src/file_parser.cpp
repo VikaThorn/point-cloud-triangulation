@@ -3,6 +3,7 @@
 #include <sstream>
 #include <iostream>
 #include <algorithm>
+#include <iomanip>
 
 PointCloud FileParser::readXYZ(const std::string& filename) {
     PointCloud points;
@@ -57,6 +58,7 @@ void FileParser::writeMesh(const std::string& filename,
     
     for (size_t i = 0; i < points.size(); i++) {
         file << points[i].node_id << ", "
+             << std::defaultfloat << std::setprecision(10)
              << points[i].x << ", "
              << points[i].y << ", "
              << points[i].z << "\n";
