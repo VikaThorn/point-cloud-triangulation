@@ -31,6 +31,10 @@ int main() {
 
     parser.writeMesh("output.txt", all_points, mesh);
 
+    if (config.output.export_obj) {
+        parser.writeOBJ("output.obj", unique_points, mesh);
+    }
+
     auto end_time = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end_time - start_time;
     std::cout << "Total execution time: " << std::fixed << std::setprecision(3) 

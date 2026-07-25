@@ -11,6 +11,6 @@
     "threads": 8
   },
   "output": {
-    "export_obj": false
+    "export_obj": true
   }
 }
